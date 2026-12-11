@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-223459-8B3C-CountMutuallyAbelianBorderedBinaryPairsOfUnequalLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each pair of distinct lengths $m,n$, determine the number $M(m,n)$ of mutually abelian-bordered ordered pairs of binary words of those lengths.\n\nThe Lean formulation asks for a proof of a coefficient formula for $M(m,n)$. Set $h=\\min(m,n)$, $R=\\{r\\in\\mathbb{N}_0:0<r<h\\}$, and $d=2h+1$. For nonempty subsets $S,T\\subseteq R$, and positions $0\\le i<m$, $0\\le j<n$, define\n\n$$\n\\begin{aligned}\n a_i(S,T) &= \\sum_{\\substack{r\\in S\\\\m-r\\le i}} d^r + \\sum_{\\substack{r\\in T\\\\i<r}} d^{h+r}, \\\\\n b_j(S,T) &= \\sum_{\\substack{r\\in S\\\\j<r}} d^r + \\sum_{\\substack{r\\in T\\\\n-r\\le j}} d^{h+r}, \\\\\n e(S,T) &= \\sum_{r\\in S} r d^r + \\sum_{r\\in T} r d^{h+r}.\n\\end{aligned}\n$$\n\nProve the following equality.\n\n$\n M(m,n)=\n \\sum_{\\substack{\\varnothing\\ne S\\subseteq R\\\\\\varnothing\\ne T\\subseteq R}}\n (-1)^{|S|+|T|}\n [X^{e(S,T)}]\\!\n \\left(\\prod_{i=0}^{m-1}(1+X^{a_i(S,T)})\\prod_{j=0}^{n-1}(1+X^{b_j(S,T)})\\right).\n$\n\nHere $[X^k]P$ denotes the coefficient of $X^k$ in the integer polynomial $P$. Empty sums have value zero and empty products have value one.",
+          "title": "Counting mutually abelian-bordered binary word pairs of unequal length",
+          "value": "Compute the exact number of ordered binary word pairs with both an internal and an external abelian border, for arbitrary prescribed distinct lengths. The formula obtains the count from polynomial coefficients and inclusion–exclusion on the possible border lengths."
+        },
+        "zh": {
+          "statement": "对任意两个不同的词长 $m,n$，求相应的有序二元词对中互为阿贝尔有边界的词对个数 $M(m,n)$。\n\n本次 Lean 形式化要求证明一个求 $M(m,n)$ 的系数公式。设 $h=\\min(m,n)$、$R=\\{r\\in\\mathbb{N}_0:0<r<h\\}$、$d=2h+1$。对非空子集 $S,T\\subseteq R$ 和位置 $0\\le i<m$、$0\\le j<n$，定义如下各量。\n\n$$\n\\begin{aligned}\n a_i(S,T) &= \\sum_{\\substack{r\\in S\\\\m-r\\le i}} d^r + \\sum_{\\substack{r\\in T\\\\i<r}} d^{h+r}, \\\\\n b_j(S,T) &= \\sum_{\\substack{r\\in S\\\\j<r}} d^r + \\sum_{\\substack{r\\in T\\\\n-r\\le j}} d^{h+r}, \\\\\n e(S,T) &= \\sum_{r\\in S} r d^r + \\sum_{r\\in T} r d^{h+r}.\n\\end{aligned}\n$$\n\n证明下式。\n\n$$\n M(m,n)=\n \\sum_{\\substack{\\varnothing\\ne S\\subseteq R\\\\\\varnothing\\ne T\\subseteq R}}\n (-1)^{|S|+|T|}\n [X^{e(S,T)}]\\!\n \\left(\\prod_{i=0}^{m-1}(1+X^{a_i(S,T)})\\prod_{j=0}^{n-1}(1+X^{b_j(S,T)})\\right).\n$$\n\n其中 $[X^k]P$ 表示整系数多项式 $P$ 的 $X^k$ 项的系数。空和为零，空积为一。",
+          "title": "不等长二元词的互阿贝尔有边界词对计数",
+          "value": "对任意给定的两个不等词长，精确计算同时具有内部和外部阿贝尔边界的有序二元词对个数。公式利用多项式系数以及对候选边界长度的容斥求和给出计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anuran Maity",
+          "K. V. Krishna"
+        ],
+        "locator": "Section Four, Conclusion, Question Two, page twenty-nine. Abelian equivalence is defined on page one and mutual abelian borders in Definition One dot One on page two.",
+        "path": "README.md",
+        "prior_credit": "Anuran Maity and K. V. Krishna posed the unequal-length counting question in the conclusion of their preprint. The coefficient formula is supplied for this Lean formulation.",
+        "revision": "9086605e5773c3f63a4b653d8912eba59af489ab",
+        "sha256": "c36c6582e51a77f8618b3c8f9b6a955e846325e8bb74a40eeefb4642ab6ed2de"
+      },
+      "state": "preparing",
+      "target_digest": "8ae854732e9c49a8fd9a99e93cb10abaefa3d54b86a4efe8381abcfe34f27d31"
+    }
+  }
 }
