@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m,n\\in\\mathbb{N}_0$ with $m\\ne n$. Use the alphabet $\\{0,1\\}$ and count ordered pairs $(u,v)$ with $|u|=m$ and $|v|=n$.",
+      "id": "ordered-unequal-lengths",
+      "lean_fragment": "  ∀ (m n : ℕ), m ≠ n →\n    let limit := min m n\n    let lengths := (Finset.range limit).erase 0\n    let hasBorders : ((Fin m → Bool) × (Fin n → Bool)) → Prop := fun pair =>\n      let u := List.ofFn pair.1\n      let v := List.ofFn pair.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two words $x,y$ are abelian equivalent if $|x|_c=|y|_c$ for each $c\\in\\{0,1\\}$, where $|x|_c$ is the number of occurrences of $c$ in $x$.",
+      "id": "abelian-equivalence",
+      "lean_fragment": "      (∃ r ∈ lengths, ∀ c : Bool, (u.drop (m - r)).count c = (v.take r).count c) ∧\n      (∃ r ∈ lengths, ∀ c : Bool, (u.take r).count c = (v.drop (n - r)).count c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An internal abelian border is given by a length $r$ with $0<r<\\min(m,n)$ at which $\\operatorname{suff}_r(u)$ and $\\operatorname{pref}_r(v)$ are abelian equivalent.",
+      "id": "internal-border",
+      "lean_fragment": "      (∃ r ∈ lengths, ∀ c : Bool, (u.drop (m - r)).count c = (v.take r).count c) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An external abelian border is given by a length $q$ with $0<q<\\min(m,n)$ at which $\\operatorname{pref}_q(u)$ and $\\operatorname{suff}_q(v)$ are abelian equivalent. The pair is mutually abelian-bordered if both lengths exist. They are chosen independently, and the border segments may overlap.",
+      "id": "external-and-mutual-borders",
+      "lean_fragment": "      (∃ r ∈ lengths, ∀ c : Bool, (u.drop (m - r)).count c = (v.take r).count c) ∧\n      (∃ r ∈ lengths, ∀ c : Bool, (u.take r).count c = (v.drop (n - r)).count c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean formulation asks for a proof of a coefficient formula for $M(m,n)$. Set $h=\\min(m,n)$, $R=\\{r\\in\\mathbb{N}_0:0<r<h\\}$, and $d=2h+1$. For nonempty subsets $S,T\\subseteq R$, and positions $0\\le i<m$, $0\\le j<n$, define",
+      "id": "radix-and-subsets",
+      "lean_fragment": "    let base := 2 * limit + 1\n    let choices := lengths.powerset.erase ∅",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n a_i(S,T) &= \\sum_{\\substack{r\\in S\\\\m-r\\le i}} d^r + \\sum_{\\substack{r\\in T\\\\i<r}} d^{h+r}, \\\\\n b_j(S,T) &= \\sum_{\\substack{r\\in S\\\\j<r}} d^r + \\sum_{\\substack{r\\in T\\\\n-r\\le j}} d^{h+r}, \\\\\n e(S,T) &= \\sum_{r\\in S} r d^r + \\sum_{r\\in T} r d^{h+r}.\n\\end{aligned}\n$$",
+      "id": "position-weights-and-degree",
+      "lean_fragment": "      let exponent :=\n        Finset.sum s (fun r => r * base ^ r) +\n        Finset.sum t (fun r => r * base ^ (limit + r))\n      let weightU : ℕ → ℕ := fun i =>\n        Finset.sum s (fun r => if m - r ≤ i then base ^ r else 0) +\n        Finset.sum t (fun r => if i < r then base ^ (limit + r) else 0)\n      let weightV : ℕ → ℕ := fun j =>\n        Finset.sum s (fun r => if j < r then base ^ r else 0) +\n        Finset.sum t (fun r => if n - r ≤ j then base ^ (limit + r) else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $[X^k]P$ denotes the coefficient of $X^k$ in the integer polynomial $P$. Empty sums have value zero and empty products have value one.",
+      "id": "polynomial-coefficient",
+      "lean_fragment": "      let product :=\n        Finset.prod (Finset.range m) (fun i => 1 + (Polynomial.X : Polynomial ℤ) ^ (weightU i)) *\n        Finset.prod (Finset.range n) (fun j => 1 + (Polynomial.X : Polynomial ℤ) ^ (weightV j))\n      product.coeff exponent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n M(m,n)=\n \\sum_{\\substack{\\varnothing\\ne S\\subseteq R\\\\\\varnothing\\ne T\\subseteq R}}\n (-1)^{|S|+|T|}\n [X^{e(S,T)}]\\!\n \\left(\\prod_{i=0}^{m-1}(1+X^{a_i(S,T)})\\prod_{j=0}^{n-1}(1+X^{b_j(S,T)})\\right).\n$$",
+      "id": "signed-cardinality-equality",
+      "lean_fragment": "    (Set.ncard {pair | hasBorders pair} : ℤ) =\n      Finset.sum choices (fun s =>\n        Finset.sum choices (fun t =>\n          (-1 : ℤ) ^ (s.card + t.card) * intersectionCount s t))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0713f615e7ebc0bcde9514e0256c3e38df0f7649",
+  "reading": {
+    "en": {
+      "contribution": "The Lean formulation expresses the exact count through integer polynomial coefficients and inclusion and exclusion over candidate lengths for each direction.",
+      "credit": "Anuran Maity and K. V. Krishna posed the question and defined the two borders in their 2025 preprint. The coefficient formula is supplied by the Lean formulation.",
+      "motivation": "The authors ask how many ordered binary word pairs of any two prescribed distinct lengths have both kinds of abelian border.",
+      "statement": "For each pair of distinct lengths $m,n$, determine the number $M(m,n)$ of mutually abelian-bordered ordered pairs of binary words of those lengths.\n\nThe Lean formulation asks for a proof of a coefficient formula for $M(m,n)$. Set $h=\\min(m,n)$, $R=\\{r\\in\\mathbb{N}_0:0<r<h\\}$, and $d=2h+1$. For nonempty subsets $S,T\\subseteq R$, and positions $0\\le i<m$, $0\\le j<n$, define\n\n$$\n\\begin{aligned}\n a_i(S,T) &= \\sum_{\\substack{r\\in S\\\\m-r\\le i}} d^r + \\sum_{\\substack{r\\in T\\\\i<r}} d^{h+r}, \\\\\n b_j(S,T) &= \\sum_{\\substack{r\\in S\\\\j<r}} d^r + \\sum_{\\substack{r\\in T\\\\n-r\\le j}} d^{h+r}, \\\\\n e(S,T) &= \\sum_{r\\in S} r d^r + \\sum_{r\\in T} r d^{h+r}.\n\\end{aligned}\n$$\n\nProve the following equality.\n\n$$\n M(m,n)=\n \\sum_{\\substack{\\varnothing\\ne S\\subseteq R\\\\\\varnothing\\ne T\\subseteq R}}\n (-1)^{|S|+|T|}\n [X^{e(S,T)}]\\!\n \\left(\\prod_{i=0}^{m-1}(1+X^{a_i(S,T)})\\prod_{j=0}^{n-1}(1+X^{b_j(S,T)})\\right).\n$$\n\nHere $[X^k]P$ denotes the coefficient of $X^k$ in the integer polynomial $P$. Empty sums have value zero and empty products have value one.",
+      "title": "Counting mutually abelian-bordered binary word pairs of unequal length"
+    },
+    "zh": {
+      "contribution": "本次 Lean 形式化用整系数多项式的指定项系数求交集计数，并对内外两类候选长度分别使用容斥，给出准确计数。",
+      "credit": "Anuran Maity 与 K. V. Krishna 在二〇二五年预印本中定义两种边界并提出本题。系数公式来自本次 Lean 形式化。",
+      "motivation": "对任意指定的两个不等词长，原作者询问同时具有内部和外部阿贝尔边界的有序二元词对有多少个。",
+      "statement": "对任意两个不同的词长 $m,n$，求相应的有序二元词对中互为阿贝尔有边界的词对个数 $M(m,n)$。\n\n本次 Lean 形式化要求证明一个求 $M(m,n)$ 的系数公式。设 $h=\\min(m,n)$、$R=\\{r\\in\\mathbb{N}_0:0<r<h\\}$、$d=2h+1$。对非空子集 $S,T\\subseteq R$ 和位置 $0\\le i<m$、$0\\le j<n$，定义如下各量。\n\n$$\n\\begin{aligned}\n a_i(S,T) &= \\sum_{\\substack{r\\in S\\\\m-r\\le i}} d^r + \\sum_{\\substack{r\\in T\\\\i<r}} d^{h+r}, \\\\\n b_j(S,T) &= \\sum_{\\substack{r\\in S\\\\j<r}} d^r + \\sum_{\\substack{r\\in T\\\\n-r\\le j}} d^{h+r}, \\\\\n e(S,T) &= \\sum_{r\\in S} r d^r + \\sum_{r\\in T} r d^{h+r}.\n\\end{aligned}\n$$\n\n证明下式。\n\n$$\n M(m,n)=\n \\sum_{\\substack{\\varnothing\\ne S\\subseteq R\\\\\\varnothing\\ne T\\subseteq R}}\n (-1)^{|S|+|T|}\n [X^{e(S,T)}]\\!\n \\left(\\prod_{i=0}^{m-1}(1+X^{a_i(S,T)})\\prod_{j=0}^{n-1}(1+X^{b_j(S,T)})\\right).\n$$\n\n其中 $[X^k]P$ 表示整系数多项式 $P$ 的 $X^k$ 项的系数。空和为零，空积为一。",
+      "title": "不等长二元词的互阿贝尔有边界词对计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-223459-8B3C-CountMutuallyAbelianBorderedBinaryPairsOfUnequalLength",
+  "review_scope": {
+    "boundary_cases": "The shorter length of zero or one yields no candidate indices or nonempty subsets and each side vanishes. Larger lengths allow different border witnesses and overlapping segments.",
+    "correspondence": {
+      "conclusion": "The integer cardinality of ordered pairs with both borders equals the signed coefficient sum over two nonempty sets of admissible lengths.",
+      "correspondence": "Finite positions, two independent border predicates, positional weights, polynomial coefficient extraction and the two sums match the frozen manuscript.",
+      "definitions": "Page one supplies equality of each letter count. Definition One dot One on page two gives both directions for the proper border comparisons.",
+      "hypotheses": "The two prescribed natural lengths differ. Each word is binary, and each selected border length is positive and strictly below both word lengths.",
+      "reviewer": "site-review-LA9dlDj3LqVaQjj9Sb4qWBl36iYZETXKhTdIw2C-AAg",
+      "scope": "This is the second question in the conclusion. The first asks for two equal-length density limits, and the third asks for counts over nonbinary alphabets.",
+      "source_statement": "The original second question asks for the exact count of ordered binary word pairs with two distinct prescribed lengths and both kinds of abelian border."
+    },
+    "dependencies": "The target imports Mathlib and uses finite position functions, Boolean list counts, finite powersets, integer polynomials, finite sums and set cardinality.",
+    "domains": "The natural lengths specify the two finite binary word carriers of an ordered pair. The exponents are natural and the coefficients and signed sum are integers.",
+    "nonvacuity": "The all-zero pair of lengths two and three has both kinds of border, witnessed by length one.",
+    "preparer": "site-publication-0713f615e7ebc0bcde9514e0256c3e38df0f7649",
+    "reviewer": "site-review-LA9dlDj3LqVaQjj9Sb4qWBl36iYZETXKhTdIw2C-AAg",
+    "source_sha256": "b23791badc78cd83179edd484209e021afc5e7585497961a1595357d1373854f",
+    "target_digest": "8ae854732e9c49a8fd9a99e93cb10abaefa3d54b86a4efe8381abcfe34f27d31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anuran Maity",
+      "K. V. Krishna"
+    ],
+    "locator": "Section Four, Conclusion, Question Two, page twenty-nine. Abelian equivalence is defined on page one and mutual abelian borders in Definition One dot One on page two.",
+    "path": "README.md",
+    "prior_credit": "Anuran Maity and K. V. Krishna posed the unequal-length counting question in the conclusion of their preprint. The coefficient formula is supplied for this Lean formulation.",
+    "revision": "0713f615e7ebc0bcde9514e0256c3e38df0f7649",
+    "sha256": "b23791badc78cd83179edd484209e021afc5e7585497961a1595357d1373854f"
+  },
+  "source_digest": "b23791badc78cd83179edd484209e021afc5e7585497961a1595357d1373854f",
+  "sources": {
+    "README.md": {
+      "sha256": "b23791badc78cd83179edd484209e021afc5e7585497961a1595357d1373854f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m n : ℕ), m ≠ n →\n    let limit := min m n\n    let lengths := (Finset.range limit).erase 0\n    let hasBorders : ((Fin m → Bool) × (Fin n → Bool)) → Prop := fun pair =>\n      let u := List.ofFn pair.1\n      let v := List.ofFn pair.2\n      (∃ r ∈ lengths, ∀ c : Bool, (u.drop (m - r)).count c = (v.take r).count c) ∧\n      (∃ r ∈ lengths, ∀ c : Bool, (u.take r).count c = (v.drop (n - r)).count c)\n    let base := 2 * limit + 1\n    let choices := lengths.powerset.erase ∅\n    let intersectionCount : Finset ℕ → Finset ℕ → ℤ := fun s t =>\n      let exponent :=\n        Finset.sum s (fun r => r * base ^ r) +\n        Finset.sum t (fun r => r * base ^ (limit + r))\n      let weightU : ℕ → ℕ := fun i =>\n        Finset.sum s (fun r => if m - r ≤ i then base ^ r else 0) +\n        Finset.sum t (fun r => if i < r then base ^ (limit + r) else 0)\n      let weightV : ℕ → ℕ := fun j =>\n        Finset.sum s (fun r => if j < r then base ^ r else 0) +\n        Finset.sum t (fun r => if n - r ≤ j then base ^ (limit + r) else 0)\n      let product :=\n        Finset.prod (Finset.range m) (fun i => 1 + (Polynomial.X : Polynomial ℤ) ^ (weightU i)) *\n        Finset.prod (Finset.range n) (fun j => 1 + (Polynomial.X : Polynomial ℤ) ^ (weightV j))\n      product.coeff exponent\n    (Set.ncard {pair | hasBorders pair} : ℤ) =\n      Finset.sum choices (fun s =>\n        Finset.sum choices (fun t =>\n          (-1 : ℤ) ^ (s.card + t.card) * intersectionCount s t))\n",
+    "state": "preparing",
+    "target_digest": "8ae854732e9c49a8fd9a99e93cb10abaefa3d54b86a4efe8381abcfe34f27d31"
+  },
+  "target_id": "proposition"
+}

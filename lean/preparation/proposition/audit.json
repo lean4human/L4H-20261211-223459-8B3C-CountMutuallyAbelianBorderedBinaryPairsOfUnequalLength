@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The alphabet includes zero as a letter and the word carriers permit zero as a length. A shorter length of zero or one permits no border.",
+      "clause": "ordered-unequal-lengths",
+      "conclusion": "The left side counts eligible pairs of words of those prescribed lengths.",
+      "definitions": "The two factors of the product are Boolean-valued functions on the finite sets of positions for the two lengths.",
+      "dependencies": "Finite positions and List.ofFn realize every binary word of the given length with its positions in order.",
+      "hypotheses": "The implication assumes distinct lengths, as explicitly required by the second question.",
+      "nonvacuity": "The all-zero words of lengths two and three are a pair in the scope and both tests succeed at length one.",
+      "quantifiers": "Both lengths are universally quantified and assigned to the first and second words in order.",
+      "scope_and_credit": "Anuran Maity and K. V. Krishna posed Question Two. Relabeling their two-letter alphabet by Boolean letters preserves both comparisons.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a length-one fragment the equivalence requires the two letters to be the same.",
+      "clause": "abelian-equivalence",
+      "conclusion": "The count equality for every Boolean letter defines precisely abelian equivalence of the two segments.",
+      "definitions": "List.count gives the occurrence count of the chosen letter in each fragment as required by abelian equivalence.",
+      "dependencies": "List.take and List.drop select the two segments and List.count measures the same Boolean letter in each.",
+      "hypotheses": "Each border comparison uses its witness length for both fragments. Each selected length is positive and strictly below both word lengths.",
+      "nonvacuity": "A comparison of two one-letter zero fragments satisfies count equality for both letters.",
+      "quantifiers": "For either border witness, count equality is universally quantified over the binary alphabet.",
+      "scope_and_credit": "Page one of the preprint defines abelian equivalence through each letter count, and Definition One dot One applies it to borders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shorter whole word is excluded by the strict upper bound. With shorter length two, only length one is eligible.",
+      "clause": "internal-border",
+      "conclusion": "The first conjunct gives the internal border test used in the counted predicate.",
+      "definitions": "Dropping the first word length minus the witness gives the first word suffix. Taking the witness letters of the second word gives its prefix.",
+      "dependencies": "The first List.drop and second List.take use the same witness length and follow the paper direction.",
+      "hypotheses": "The candidate length must be positive and strictly less than both word lengths, so both segments are nonempty and proper.",
+      "nonvacuity": "For the all-zero words of lengths two and three, the first word suffix and the second word prefix both match at length one.",
+      "quantifiers": "There exists one admissible internal length with count equality at that length for every letter.",
+      "scope_and_credit": "Definition One dot One on page two gives the internal direction used by the original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two lengths may differ and their segments may overlap. A length of zero or one for either word leaves no admissible witness.",
+      "clause": "external-and-mutual-borders",
+      "conclusion": "The conjunction selects exactly the mutually abelian-bordered pairs whose cardinality the paper asks for.",
+      "definitions": "The second conjunct compares the first word prefix with the second word suffix. The conjunction requires both kinds of border.",
+      "dependencies": "The two existential formulas have a common word pair and range of possible lengths, and they introduce separate witnesses.",
+      "hypotheses": "Both witnesses independently lie in the same set of positive lengths below both word lengths.",
+      "nonvacuity": "The all-zero words of lengths two and three permit each witness to be one. The definition also permits independent choices when there are more lengths.",
+      "quantifiers": "The external and internal witnesses are independently existentially quantified. Each witness is tested for every letter.",
+      "scope_and_credit": "Definition One dot One on page two gives the external direction and the requirement of simultaneous internal and external bordering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A shorter length of zero or one gives an empty candidate set, hence no nonempty subsets to sum over.",
+      "clause": "radix-and-subsets",
+      "conclusion": "The two copies of the nonempty powerset provide the summation indices for the two border directions.",
+      "definitions": "Lean uses the minimum word length, sets the base to twice that minimum plus one, and erases the empty set from the powerset of candidate lengths.",
+      "dependencies": "Finset.range and erase enforce the proper length bounds. Finset.powerset and erase create the nonempty subset collection.",
+      "hypotheses": "Every chosen length is positive and strictly smaller than the shorter word length.",
+      "nonvacuity": "When the shorter length is two, the singleton containing one gives a summation index in each direction.",
+      "quantifiers": "Both sums independently run through all nonempty subsets of the common candidate length set.",
+      "scope_and_credit": "The length bounds express the paper definition. The base and powerset summation belong to the coefficient formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A suffix includes its starting position, and a prefix excludes its endpoint. A position in overlapping segments can contribute to multiple digits.",
+      "clause": "position-weights-and-degree",
+      "conclusion": "The four Lean position inequalities match the two weights in the display. Both weighted sums for the degree use the corresponding powers.",
+      "definitions": "The internal digit is indexed by its length and the external digit by the shorter length plus its length. The target digit value is the selected length.",
+      "dependencies": "Natural powers and finite sums encode the positions. Each relevant digit is at most twice the selected length and remains below the base.",
+      "hypotheses": "The admissible lengths put internal and external digit positions in disjoint ranges.",
+      "nonvacuity": "For singleton length-one subsets, the first and last positions of each word contribute to the corresponding comparisons.",
+      "quantifiers": "Each selected internal or external length contributes at every position contained in its corresponding segment.",
+      "scope_and_credit": "The weights and target degree are supplied by the formalization, with directions taken from the authors’ border definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A position of zero weight gives a factor of two and preserves both choices. An empty position product is the unit polynomial.",
+      "clause": "polynomial-coefficient",
+      "conclusion": "Each digit reaches its target length exactly when the paired segments agree in their counts, so the coefficient gives their joint count.",
+      "definitions": "Each factor offers a binary choice, and the product coefficient extracts the contribution at a single common prescribed degree.",
+      "dependencies": "Polynomial.coeff extracts an integer coefficient. The base bounds all digits and prevents carries between border tests.",
+      "hypotheses": "Interpreting the selected term as one in the first word and zero in the second makes the digit the sum of complementary letter counts.",
+      "nonvacuity": "At lengths two and three with both selected lengths equal to one, the middle letter of the longer word still contributes two choices.",
+      "quantifiers": "For each pair of selected subsets, the two finite products together include every position of both words.",
+      "scope_and_credit": "The polynomial encoding belongs to the formalization. Its events are the abelian border comparisons in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With shorter length zero or one the predicate has no witnesses and the outer sum is empty, yielding zero on both sides.",
+      "clause": "signed-cardinality-equality",
+      "conclusion": "Applying inclusion and exclusion to the two directions gives a sign with exponent the sum of the two subset cardinalities. The resulting sum equals the desired count.",
+      "definitions": "The left side is the integer cast of the finite word-pair count. The right side adds signed integer intersection coefficients.",
+      "dependencies": "The equality uses finite set cardinality, integer coefficient extraction and the two finite sums over nonempty subsets.",
+      "hypotheses": "Each subset contains only proper positive border lengths, and the predicate still requires independent witnesses for both directions.",
+      "nonvacuity": "The pair of all-zero words of lengths two and three gives a nonzero count and both singleton index sets give a positive sign.",
+      "quantifiers": "The equality holds for every pair of distinct lengths and sums over all pairs of admissible nonempty sets.",
+      "scope_and_credit": "Question Two asks for the count. The exact coefficient expression is the contribution of the Lean formulation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2620804f00e34e5e8d3e9a4c1411575e7ba57fe9e791f0f2faefa4d4139a70f8",
+  "repository": "lean4human/L4H-20261211-223459-8B3C-CountMutuallyAbelianBorderedBinaryPairsOfUnequalLength",
+  "reviewer_operation": "site-review-LA9dlDj3LqVaQjj9Sb4qWBl36iYZETXKhTdIw2C-AAg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independently numbered second question on page twenty-nine asks for the exact count at unequal lengths. The audited clauses cover the ordered binary carriers, both length parameters, the per-letter equivalence on page one, both independent nonempty proper border tests from Definition One dot One, and the complete signed coefficient equality. The minimum-length boundary cases follow from the same definitions. The formula is credited to the Lean formulation and gives a finite calculation for every pair of prescribed lengths in the question.",
+  "source_digest": "b23791badc78cd83179edd484209e021afc5e7585497961a1595357d1373854f",
+  "target_id": "proposition"
+}
