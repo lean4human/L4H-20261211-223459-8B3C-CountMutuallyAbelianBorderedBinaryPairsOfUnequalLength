@@ -14,7 +14,7 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "For each pair of distinct lengths $m,n$, determine the number $M(m,n)$ of mutually abelian-bordered ordered pairs of binary words of those lengths.\n\nThe Lean formulation asks for a proof of a coefficient formula for $M(m,n)$. Set $h=\\min(m,n)$, $R=\\{r\\in\\mathbb{N}_0:0<r<h\\}$, and $d=2h+1$. For nonempty subsets $S,T\\subseteq R$, and positions $0\\le i<m$, $0\\le j<n$, define\n\n$$\n\\begin{aligned}\n a_i(S,T) &= \\sum_{\\substack{r\\in S\\\\m-r\\le i}} d^r + \\sum_{\\substack{r\\in T\\\\i<r}} d^{h+r}, \\\\\n b_j(S,T) &= \\sum_{\\substack{r\\in S\\\\j<r}} d^r + \\sum_{\\substack{r\\in T\\\\n-r\\le j}} d^{h+r}, \\\\\n e(S,T) &= \\sum_{r\\in S} r d^r + \\sum_{r\\in T} r d^{h+r}.\n\\end{aligned}\n$$\n\nProve the following equality.\n\n$\n M(m,n)=\n \\sum_{\\substack{\\varnothing\\ne S\\subseteq R\\\\\\varnothing\\ne T\\subseteq R}}\n (-1)^{|S|+|T|}\n [X^{e(S,T)}]\\!\n \\left(\\prod_{i=0}^{m-1}(1+X^{a_i(S,T)})\\prod_{j=0}^{n-1}(1+X^{b_j(S,T)})\\right).\n$\n\nHere $[X^k]P$ denotes the coefficient of $X^k$ in the integer polynomial $P$. Empty sums have value zero and empty products have value one.",
+          "statement": "For each pair of distinct lengths $m,n$, determine the number $M(m,n)$ of mutually abelian-bordered ordered pairs of binary words of those lengths.\n\nThe Lean formulation asks for a proof of a coefficient formula for $M(m,n)$. Set $h=\\min(m,n)$, $R=\\{r\\in\\mathbb{N}_0:0<r<h\\}$, and $d=2h+1$. For nonempty subsets $S,T\\subseteq R$, and positions $0\\le i<m$, $0\\le j<n$, define\n\n$$\n\\begin{aligned}\n a_i(S,T) &= \\sum_{\\substack{r\\in S\\\\m-r\\le i}} d^r + \\sum_{\\substack{r\\in T\\\\i<r}} d^{h+r}, \\\\\n b_j(S,T) &= \\sum_{\\substack{r\\in S\\\\j<r}} d^r + \\sum_{\\substack{r\\in T\\\\n-r\\le j}} d^{h+r}, \\\\\n e(S,T) &= \\sum_{r\\in S} r d^r + \\sum_{r\\in T} r d^{h+r}.\n\\end{aligned}\n$$\n\nProve the following equality.\n\n$$\n M(m,n)=\n \\sum_{\\substack{\\varnothing\\ne S\\subseteq R\\\\\\varnothing\\ne T\\subseteq R}}\n (-1)^{|S|+|T|}\n [X^{e(S,T)}]\\!\n \\left(\\prod_{i=0}^{m-1}(1+X^{a_i(S,T)})\\prod_{j=0}^{n-1}(1+X^{b_j(S,T)})\\right).\n$$\n\nHere $[X^k]P$ denotes the coefficient of $X^k$ in the integer polynomial $P$. Empty sums have value zero and empty products have value one.",
           "title": "Counting mutually abelian-bordered binary word pairs of unequal length",
           "value": "Compute the exact number of ordered binary word pairs with both an internal and an external abelian border, for arbitrary prescribed distinct lengths. The formula obtains the count from polynomial coefficients and inclusion–exclusion on the possible border lengths."
         },
@@ -32,8 +32,8 @@
         "locator": "Section Four, Conclusion, Question Two, page twenty-nine. Abelian equivalence is defined on page one and mutual abelian borders in Definition One dot One on page two.",
         "path": "README.md",
         "prior_credit": "Anuran Maity and K. V. Krishna posed the unequal-length counting question in the conclusion of their preprint. The coefficient formula is supplied for this Lean formulation.",
-        "revision": "9086605e5773c3f63a4b653d8912eba59af489ab",
-        "sha256": "c36c6582e51a77f8618b3c8f9b6a955e846325e8bb74a40eeefb4642ab6ed2de"
+        "revision": "0713f615e7ebc0bcde9514e0256c3e38df0f7649",
+        "sha256": "b23791badc78cd83179edd484209e021afc5e7585497961a1595357d1373854f"
       },
       "state": "preparing",
       "target_digest": "8ae854732e9c49a8fd9a99e93cb10abaefa3d54b86a4efe8381abcfe34f27d31"
